@@ -1,4 +1,5 @@
 terraform/*.tfvars
+!terraform/terraform-example.tfvars
 node_modules/
 .env
 terraform/.terraform/
