@@ -4,7 +4,10 @@ const jwt = require('jsonwebtoken');
 const { ScanCommand } = require('@aws-sdk/lib-dynamodb');
 const { ddbClient, TABLE_REVOCATIONS } = require('./dynamodb');
 
-const JWT_SECRET = process.env.JWT_SECRET || 'wl-super-secret-jwt-key-change-in-prod-2026';
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) {
+  throw new Error('JWT_SECRET environment variable is required');
+}
 const TOKEN_EXPIRY = '7d';
 
 // In-memory cache for last revocation timestamp

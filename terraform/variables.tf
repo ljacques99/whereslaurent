@@ -2,7 +2,11 @@ variable "jwt_secret" {
   description = "Secret for JWT signing"
   type        = string
   sensitive   = true
-  default     = "wl-super-secret-jwt-key-change-in-prod-2026"
+
+  validation {
+    condition     = length(var.jwt_secret) >= 32
+    error_message = "jwt_secret must be at least 32 characters long (openssl rand -hex 32)."
+  }
 }
 
 variable "admin_email" {
